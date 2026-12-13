@@ -1,0 +1,1163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<title>TechNova | Premium Discord Services</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   01. GLOBAL SETTINGS
+========================================= */
+
+:root{
+ --bg:#050816;
+ --bg2:#0a1025;
+ --card:#101a35;
+ --cyan:#45e8ff;
+ --blue:#4d75ff;
+ --purple:#a16cff;
+ --white:#ffffff;
+ --muted:#a4b2d1;
+ --border:rgba(255,255,255,.12);
+ --glow:0 0 35px rgba(69,232,255,.2);
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Inter',sans-serif;
+ overflow-x:hidden;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+button,input,textarea,select{
+ font:inherit;
+}
+
+button,a{
+ -webkit-tap-highlight-color:transparent;
+}
+
+::selection{
+ background:var(--cyan);
+ color:#04101b;
+}
+
+/* =========================================
+   02. BACKGROUND EFFECTS
+========================================= */
+
+.background{
+ position:fixed;
+ inset:0;
+ z-index:-5;
+ overflow:hidden;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 15% 15%,#13275a 0%,transparent 40%),
+ radial-gradient(ellipse at 85% 35%,#21144d 0%,transparent 40%),
+ linear-gradient(180deg,#080d20,#030610);
+}
+
+.glow{
+ position:absolute;
+ width:500px;
+ height:500px;
+ border-radius:50%;
+ filter:blur(110px);
+ opacity:.18;
+ animation:floatGlow 12s infinite alternate ease-in-out;
+}
+
+.glow.one{
+ background:#16c9ff;
+ top:-200px;
+ left:-150px;
+}
+
+.glow.two{
+ background:#8047ff;
+ right:-200px;
+ top:30%;
+ animation-delay:2s;
+}
+
+.glow.three{
+ background:#176bff;
+ bottom:-250px;
+ left:35%;
+ animation-delay:4s;
+}
+
+@keyframes floatGlow{
+ from{transform:translate(0,0) scale(1)}
+ to{transform:translate(100px,70px) scale(1.2)}
+}
+
+.grid-background{
+ position:absolute;
+ inset:0;
+ opacity:.12;
+ background-image:
+ linear-gradient(rgba(69,232,255,.15) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(69,232,255,.15) 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+}
+
+/* =========================================
+   03. NAVIGATION
+========================================= */
+
+.navbar{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:100;
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:rgba(5,8,22,.78);
+ border-bottom:1px solid rgba(255,255,255,.08);
+ backdrop-filter:blur(20px);
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-family:'Orbitron',sans-serif;
+ font-weight:800;
+ font-size:22px;
+ letter-spacing:1px;
+}
+
+.brand-icon{
+ width:40px;
+ height:40px;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ color:#06101b;
+ background:linear-gradient(135deg,var(--cyan),var(--blue));
+ box-shadow:0 0 25px #45e8ff55;
+ font-size:22px;
+}
+
+.brand span{
+ color:var(--cyan);
+}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:32px;
+}
+
+.nav-links a{
+ color:#bdc9e4;
+ font-size:13px;
+ font-weight:600;
+ transition:.3s;
+}
+
+.nav-links a:hover{
+ color:var(--cyan);
+}
+
+.nav-contact{
+ padding:12px 20px;
+ border:1px solid #45e8ff66;
+ border-radius:30px;
+ color:var(--cyan)!important;
+}
+
+.menu-toggle{
+ display:none;
+ background:none;
+ border:none;
+ color:white;
+ font-size:27px;
+ cursor:pointer;
+}
+
+/* =========================================
+   04. COMMON BUTTONS
+========================================= */
+
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ padding:15px 25px;
+ border-radius:30px;
+ border:1px solid transparent;
+ background:linear-gradient(110deg,var(--cyan),#7185ff);
+ color:#04101b;
+ font-size:14px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.35s;
+}
+
+.btn:hover{
+ transform:translateY(-5px);
+ box-shadow:0 10px 35px #45e8ff55;
+}
+
+.btn-outline{
+ background:rgba(255,255,255,.03);
+ color:var(--cyan);
+ border-color:#45e8ff66;
+}
+
+.btn-outline:hover{
+ background:#45e8ff18;
+}
+
+.btn-small{
+ padding:12px 20px;
+ font-size:13px;
+}
+
+/* =========================================
+   05. HERO SECTION
+========================================= */
+
+.hero{
+ min-height:100vh;
+ padding:150px 8% 90px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+}
+
+.hero-content{
+ max-width:950px;
+ position:relative;
+ z-index:2;
+}
+
+.hero-tag{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:10px 18px;
+ border:1px solid #45e8ff55;
+ border-radius:30px;
+ color:var(--cyan);
+ background:#45e8ff0b;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:2px;
+ margin-bottom:30px;
+}
+
+.pulse-dot{
+ width:8px;
+ height:8px;
+ background:#45e8ff;
+ border-radius:50%;
+ box-shadow:0 0 15px #45e8ff;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{opacity:.3;transform:scale(.7)}
+}
+
+.hero h1{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(42px,8vw,86px);
+ line-height:1.15;
+ font-weight:900;
+ letter-spacing:-3px;
+}
+
+.gradient-text{
+ background:linear-gradient(90deg,#45e8ff,#8191ff,#bd7bff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero-description{
+ max-width:650px;
+ margin:25px auto 35px;
+ color:var(--muted);
+ font-size:17px;
+ line-height:1.9;
+}
+
+.hero-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:15px;
+}
+
+.hero-stats{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:55px;
+ margin-top:65px;
+}
+
+.stat strong{
+ display:block;
+ font-family:'Orbitron',sans-serif;
+ color:var(--cyan);
+ font-size:24px;
+ margin-bottom:7px;
+}
+
+.stat span{
+ color:#8798b8;
+ font-size:12px;
+}
+
+/* =========================================
+   06. 3D ORB
+========================================= */
+
+.orb-area{
+ position:absolute;
+ width:450px;
+ height:450px;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ z-index:0;
+ opacity:.16;
+ pointer-events:none;
+}
+
+.orb{
+ position:absolute;
+ inset:50px;
+ border-radius:50%;
+ background:
+ radial-gradient(circle at 30% 25%,#ffffff,#45e8ff 8%,#2748a0 35%,#090c26 70%);
+ box-shadow:
+ 0 0 70px #45e8ff55,
+ inset -25px -25px 55px #000b;
+ animation:orbFloat 8s ease-in-out infinite;
+}
+
+.orbit{
+ position:absolute;
+ inset:0;
+ border:1px solid #45e8ff99;
+ border-radius:50%;
+ transform:rotateX(65deg) rotateZ(20deg);
+ animation:orbit 12s linear infinite;
+}
+
+.orbit.two{
+ inset:30px -25px;
+ transform:rotateX(65deg) rotateZ(-35deg);
+ border-color:#a16cff99;
+ animation-duration:17s;
+}
+
+@keyframes orbit{
+ to{transform:rotateX(65deg) rotateZ(380deg)}
+}
+
+@keyframes orbFloat{
+ 50%{transform:translateY(-20px) scale(1.05)}
+}
+
+/* =========================================
+   07. SECTION HEADINGS
+========================================= */
+
+.section{
+ padding:100px 8%;
+ position:relative;
+}
+
+.section-heading{
+ text-align:center;
+ max-width:700px;
+ margin:0 auto 55px;
+}
+
+.section-label{
+ color:var(--cyan);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-bottom:15px;
+}
+
+.section-heading h2{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(28px,5vw,45px);
+ line-height:1.3;
+ margin-bottom:17px;
+}
+
+.section-heading p{
+ color:var(--muted);
+ font-size:15px;
+ line-height:1.8;
+}
+
+/* =========================================
+   08. SERVICES
+========================================= */
+
+.services-grid{
+ max-width:1000px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:28px;
+}
+
+.service-card{
+ position:relative;
+ padding:38px 30px;
+ border-radius:25px;
+ overflow:hidden;
+ background:linear-gradient(145deg,#15264b,#0a1127);
+ border:1px solid var(--border);
+ transition:.4s;
+}
+
+.service-card::before{
+ content:"";
+ position:absolute;
+ width:250px;
+ height:250px;
+ border-radius:50%;
+ background:#45e8ff;
+ filter:blur(100px);
+ opacity:.08;
+ top:-130px;
+ right:-100px;
+}
+
+.service-card:hover{
+ transform:translateY(-12px);
+ border-color:#45e8ff88;
+ box-shadow:0 20px 55px #0007,var(--glow);
+}
+
+.service-icon{
+ width:75px;
+ height:75px;
+ display:grid;
+ place-items:center;
+ border-radius:20px;
+ font-size:36px;
+ background:linear-gradient(135deg,#45e8ff22,#8a70ff22);
+ border:1px solid #45e8ff44;
+ margin-bottom:25px;
+}
+
+.service-card h3{
+ font-family:'Orbitron',sans-serif;
+ font-size:21px;
+ margin-bottom:15px;
+}
+
+.service-card>p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ min-height:75px;
+}
+
+.price-box{
+ margin:25px 0;
+ padding:20px;
+ border-radius:16px;
+ background:#03081666;
+ border:1px solid #ffffff12;
+}
+
+.price-main{
+ font-family:'Orbitron',sans-serif;
+ font-size:38px;
+ font-weight:800;
+ color:var(--cyan);
+}
+
+.price-main small{
+ font-family:'Inter',sans-serif;
+ font-size:13px;
+ color:#a6b7d5;
+}
+
+.price-inr{
+ margin-top:8px;
+ font-size:18px;
+ font-weight:800;
+ color:white;
+}
+
+.price-note{
+ font-size:11px;
+ color:#8495b7;
+ margin-top:8px;
+}
+
+.feature-list{
+ list-style:none;
+ margin:25px 0;
+ display:grid;
+ gap:14px;
+}
+
+.feature-list li{
+ display:flex;
+ gap:12px;
+ color:#bdc9e4;
+ font-size:13px;
+ align-items:center;
+}
+
+.check{
+ color:var(--cyan);
+ font-weight:900;
+}
+
+.service-card .btn{
+ width:100%;
+}
+
+/* =========================================
+   09. ABOUT SECTION
+========================================= */
+
+.about-grid{
+ max-width:1050px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+}
+
+.about-visual{
+ min-height:350px;
+ display:grid;
+ place-items:center;
+ position:relative;
+}
+
+.about-circle{
+ width:250px;
+ height:250px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:90px;
+ background:radial-gradient(circle at 35% 30%,#a5f7ff,#2365a8 45%,#10163a 75%);
+ box-shadow:0 0 80px #45e8ff44,inset -20px -20px 40px #0008;
+ animation:orbFloat 7s infinite ease-in-out;
+}
+
+.about-ring{
+ position:absolute;
+ width:340px;
+ height:130px;
+ border:2px solid #45e8ff88;
+ border-radius:50%;
+ transform:rotate(-25deg);
+}
+
+.about-ring.two{
+ transform:rotate(55deg);
+ border-color:#a16cff88;
+}
+
+.about-content h2{
+ font-family:'Orbitron',sans-serif;
+ font-size:34px;
+ line-height:1.3;
+ margin-bottom:20px;
+}
+
+.about-content p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+ margin-bottom:18px;
+}
+
+.about-points{
+ display:grid;
+ gap:15px;
+ margin-top:25px;
+}
+
+.about-point{
+ display:flex;
+ gap:15px;
+ align-items:center;
+}
+
+.about-point-icon{
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ background:#45e8ff15;
+ border:1px solid #45e8ff44;
+ border-radius:12px;
+ color:var(--cyan);
+}
+
+.about-point span{
+ color:#c6d2e9;
+ font-size:13px;
+}
+
+/* =========================================
+   10. PROCESS SECTION
+========================================= */
+
+.process-grid{
+ max-width:1000px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.process-card{
+ text-align:center;
+ padding:30px 20px;
+ border-radius:20px;
+ background:#ffffff08;
+ border:1px solid var(--border);
+ transition:.3s;
+}
+
+.process-card:hover{
+ border-color:#45e8ff77;
+ transform:translateY(-7px);
+}
+
+.process-number{
+ width:50px;
+ height:50px;
+ margin:0 auto 20px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-family:'Orbitron',sans-serif;
+ font-weight:800;
+ color:#06101b;
+ background:linear-gradient(135deg,var(--cyan),var(--purple));
+}
+
+.process-card h3{
+ font-size:17px;
+ margin-bottom:12px;
+}
+
+.process-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* =========================================
+   11. CONTACT SECTION
+========================================= */
+
+.contact-panel{
+ max-width:850px;
+ margin:auto;
+ text-align:center;
+ padding:65px 30px;
+ border-radius:30px;
+ background:
+ radial-gradient(ellipse at top,#1b3970,#10162d 60%);
+ border:1px solid #45e8ff44;
+ box-shadow:0 20px 70px #0005;
+ position:relative;
+ overflow:hidden;
+}
+
+.contact-panel::before{
+ content:"";
+ position:absolute;
+ width:300px;
+ height:300px;
+ border-radius:50%;
+ background:#45e8ff;
+ filter:blur(130px);
+ opacity:.12;
+ top:-180px;
+ left:30%;
+}
+
+.contact-panel h2{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(27px,5vw,42px);
+ margin-bottom:18px;
+}
+
+.contact-panel p{
+ color:var(--muted);
+ line-height:1.8;
+ margin-bottom:28px;
+}
+
+.discord-name{
+ color:var(--cyan);
+ font-weight:800;
+ margin-top:20px;
+ font-size:14px;
+}
+
+/* =========================================
+   12. REVIEWS
+========================================= */
+
+.review-wrapper{
+ max-width:650px;
+ margin:auto;
+ padding:35px;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,#152344,#0b1125);
+ border-radius:25px;
+}
+
+.review-wrapper h3{
+ font-family:'Orbitron',sans-serif;
+ text-align:center;
+ margin-bottom:10px;
+ font-size:22px;
+}
+
+.review-wrapper>p{
+ color:var(--muted);
+ text-align:center;
+ font-size:13px;
+ margin-bottom:25px;
+}
+
+.review-form{
+ display:grid;
+ gap:16px;
+}
+
+.form-group label{
+ display:block;
+ color:#c6d2e9;
+ font-size:12px;
+ margin-bottom:9px;
+ font-weight:700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+ width:100%;
+ padding:15px;
+ color:white;
+ border:1px solid #ffffff22;
+ background:#070d1d;
+ border-radius:12px;
+ outline:none;
+ transition:.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 15px #45e8ff22;
+}
+
+.form-group select option{
+ background:#101a35;
+}
+
+.form-group textarea{
+ min-height:125px;
+ resize:vertical;
+}
+
+.review-form button{
+ width:100%;
+}
+
+.form-status{
+ text-align:center;
+ color:var(--cyan);
+ font-size:13px;
+ line-height:1.6;
+}
+
+/* =========================================
+   13. FAQ
+========================================= */
+
+.faq-container{
+ max-width:800px;
+ margin:auto;
+ display:grid;
+ gap:15px;
+}
+
+.faq-item{
+ background:#ffffff08;
+ border:1px solid var(--border);
+ border-radius:15px;
+ overflow:hidden;
+}
+
+.faq-question{
+ width:100%;
+ padding:22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ text-align:left;
+ background:none;
+ color:white;
+ border:0;
+ cursor:pointer;
+ font-weight:700;
+ font-size:14px;
+}
+
+.faq-question span:last-child{
+ color:var(--cyan);
+ font-size:22px;
+}
+
+.faq-answer{
+ display:none;
+ padding:0 22px 22px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.faq-item.active .faq-answer{
+ display:block;
+}
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.footer{
+ padding:65px 8% 25px;
+ background:#030610;
+ border-top:1px solid var(--border);
+}
+
+.footer-top{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:40px;
+ padding-bottom:40px;
+}
+
+.footer-brand{
+ max-width:350px;
+}
+
+.footer-brand p{
+ color:#8596b5;
+ font-size:13px;
+ line-height:1.8;
+ margin-top:18px;
+}
+
+.footer-links h4{
+ color:var(--cyan);
+ font-family:'Orbitron',sans-serif;
+ font-size:13px;
+ margin-bottom:18px;
+}
+
+.footer-links a{
+ display:block;
+ color:#9cacc9;
+ font-size:13px;
+ margin-bottom:13px;
+ transition:.3s;
+}
+
+.footer-links a:hover{
+ color:var(--cyan);
+}
+
+.footer-bottom{
+ max-width:1100px;
+ margin:auto;
+ padding-top:25px;
+ border-top:1px solid #ffffff12;
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:15px;
+ color:#71819e;
+ font-size:12px;
+}
+
+/* =========================================
+   15. SCROLL ANIMATION
+========================================= */
+
+.reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* =========================================
+   16. BACK TO TOP
+========================================= */
+
+.back-top{
+ position:fixed;
+ right:25px;
+ bottom:25px;
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ border:1px solid #45e8ff66;
+ background:#101c3b;
+ color:var(--cyan);
+ font-size:20px;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+ opacity:0;
+ visibility:hidden;
+ transition:.3s;
+ z-index:50;
+}
+
+.back-top.show{
+ opacity:1;
+ visibility:visible;
+}
+
+.back-top:hover{
+ background:#45e8ff;
+ color:#05101c;
+}
+
+/* =========================================
+   17. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width:900px){
+ .navbar{padding:16px 5%}
+ .nav-links{gap:18px}
+ .section{padding:80px 6%}
+ .about-grid{gap:30px}
+}
+
+@media(max-width:700px){
+ .menu-toggle{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:75px;
+  left:0;
+  width:100%;
+  padding:25px;
+  background:#080e21;
+  border-bottom:1px solid var(--border);
+  flex-direction:column;
+  align-items:stretch;
+  gap:22px;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{text-align:center}
+ .hero{padding-top:140px;min-height:auto;padding-bottom:80px}
+ .hero h1{letter-spacing:-1px}
+ .hero-description{font-size:14px}
+ .hero-stats{gap:25px}
+ .services-grid{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ .about-visual{min-height:300px}
+ .process-grid{grid-template-columns:1fr}
+ .footer-top{flex-direction:column}
+ .footer-bottom{flex-direction:column;text-align:center}
+ .review-wrapper{padding:25px 18px}
+ .orb-area{width:300px;height:300px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="background">
+ <div class="glow one"></div>
+ <div class="glow two"></div>
+ <div class="glow three"></div>
+ <div class="grid-background"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+ <a href="#home" class="brand">
+  <div class="brand-icon">⚡</div>
+  <div>TECH<span>NOVA</span></div>
+ </a>
+
+ <button class="menu-toggle" id="menuToggle"
+ aria-label="Toggle navigation">☰</button>
+
+ <nav class="nav-links" id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact" class="nav-contact">Get Started ↗</a>
+ </nav>
+</header>
+
+<!-- HERO -->
+<main>
+
+<section class="hero" id="home">
+
+ <div class="orb-area">
+  <div class="orb"></div>
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+ </div>
+
+ <div class="hero-content reveal">
+
+  <div class="hero-tag">
+   <span class="pulse-dot"></span>
+   PREMIUM DISCORD SERVICES
+  </div>
+
+  <h1>
+   BUILD YOUR<br>
+   <span class="gradient-text">DIGITAL UNIVERSE.</span>
+  </h1>
+
+  <p class="hero-description">
+   Welcome to TechNova. We help you bring your Discord ideas
+   to life with custom Discord bots and professionally
+   organized Discord servers.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#services" class="btn">
+    Explore Services <span>↗</span>
+   </a>
+
+   <a href="#contact" class="btn btn-outline">
+    Contact Us
+   </a>
+  </div>
+
+  <div class="hero-stats">
+   <div class="stat">
+    <strong>02</strong>
+    <span>Premium Services</span>
+   </div>
+
+   <div class="stat">
+    <strong>$10</strong>
+    <span>Starting Price</span>
+   </div>
+
+   <div class="stat">
+    <strong>24/7</strong>
+    <span>Contact Anytime</span>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+
+ <div class="section-heading reveal">
+  <div class="section-label">WHAT WE OFFER</div>
+  <h2>OUR <span class="gradient-text">SERVICES</span></h2>
+  <p>
+   Choose the service you need. Simple pricing,
+   clear communication and a setup based on your requirements.
+  </p>
+ </div>
+
+ <div class="services-grid">
+
+  <!-- BOT SERVICE -->
+  <article class="service-card reveal">
+
+   <div class="service-icon">🤖</div>
+
+   <h3>Discord Bot Creation</h3>
+
+   <p>
+    Get a custom Discord bot designed around your
+    community's needs and requested features.
+   </p>
+
+   <div class="price-box">
